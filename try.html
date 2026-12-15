@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Try HorizonOS in your browser</title>
+<meta name="description" content="Run HorizonOS Mini 2.0 or openHorizon right in your web browser, on an emulated PC. Nothing to download or install.">
+<link rel="icon" href="screenshots/mascot.png">
+<style>
+  :root {
+    --night: #121322; --sun: #ff9a3c; --glow: #ffdc8c; --sky: #2f6fdc;
+    --text: #e9ebf3; --muted: #a9afc2; --card: #1b1e30; --line: #2e3350;
+    --mono: ui-monospace, "Cascadia Mono", Consolas, "DejaVu Sans Mono", Menlo, monospace;
+    --sans: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--night); color: var(--text); font: 17px/1.6 var(--sans); }
+  a { color: var(--glow); }
+  a:hover { color: #fff; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+
+  nav.top { position: sticky; top: 0; z-index: 10; background: rgba(18, 19, 34, .88); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+  nav.top .wrap { display: flex; align-items: center; gap: 22px; height: 56px; }
+  nav.top .brand { display: flex; align-items: center; gap: 10px; font: 700 18px var(--mono); color: var(--text); text-decoration: none; margin-right: auto; }
+  nav.top .brand img { width: 28px; height: 28px; image-rendering: pixelated; background: #fff; border-radius: 50%; }
+  nav.top a.link { color: var(--muted); text-decoration: none; font-size: 15px; }
+  nav.top a.link:hover { color: var(--text); }
+
+  h1 { font: 700 clamp(32px, 5vw, 48px)/1.1 var(--mono); margin: 44px 0 10px; }
+  p.sub { color: var(--muted); margin: 0 0 26px; max-width: 720px; }
+
+  /* the edition picker */
+  .editions { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-bottom: 22px; }
+  @media (max-width: 640px) { .editions { grid-template-columns: 1fr; } }
+  .edition { text-align: left; cursor: pointer; background: var(--card); border: 2px solid var(--line); border-radius: 12px; padding: 16px 18px; color: var(--text); font: inherit; }
+  .edition:hover { border-color: #4a5280; }
+  .edition.on { border-color: var(--sun); background: #241f2a; }
+  .edition b { font: 700 18px var(--mono); }
+  .edition span { display: block; color: var(--muted); font-size: 15px; margin-top: 4px; }
+
+  /* the PC */
+  .pc { background: #0a0b14; border: 1px solid #3a4060; border-radius: 12px; box-shadow: 0 30px 70px rgba(0,0,0,.55); overflow: hidden; }
+  .bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 10px 14px; background: #191c2c; border-bottom: 1px solid var(--line); }
+  .bar .status { margin-right: auto; font: 14px var(--mono); color: var(--muted); }
+  .bar .status::before { content: ""; display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: #666; margin-right: 8px; vertical-align: 1px; }
+  .bar .status.running::before { background: #59d98a; }
+  .bar .status.loading::before { background: var(--sun); }
+  .bar button { cursor: pointer; font: 600 14px var(--sans); padding: 7px 14px; border-radius: 8px; border: 1px solid #44496a; background: #262a40; color: var(--text); }
+  .bar button:hover { background: #30355150; border-color: #5a6190; }
+  .bar button:disabled { opacity: .45; cursor: default; }
+  .bar button.go { background: var(--sky); border-color: var(--sky); color: #fff; }
+
+  /* v86 draws text mode into the div and graphics into the canvas */
+  #screen { position: relative; display: flex; justify-content: center; align-items: center; min-height: 420px; background: #000; cursor: text; }
+  #screen > div { white-space: pre; font: 16px/1 "Cascadia Mono", Consolas, "Courier New", monospace; color: #aaa; }
+  #screen canvas { display: none; image-rendering: pixelated; max-width: 100%; }
+  #screen .idle { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px;
+    background: radial-gradient(circle at 70% 80%, #6b3d3a 0%, #2a2440 45%, #121322 80%); color: var(--muted); text-align: center; padding: 20px; }
+  #screen .idle img { width: 72px; height: 72px; image-rendering: pixelated; background: #fff; border-radius: 50%; }
+  #screen .idle button { cursor: pointer; font: 600 17px var(--sans); padding: 12px 26px; border-radius: 10px; border: 0; background: var(--sky); color: #fff; box-shadow: 0 4px 0 #1d4ca3; }
+  #screen:fullscreen { background: #000; }
+
+  .tips { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 26px 0 0; }
+  @media (max-width: 820px) { .tips { grid-template-columns: 1fr; } }
+  .tip { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; }
+  .tip b { font: 600 15px var(--mono); color: var(--sun); }
+  .tip p { margin: 6px 0 0; color: var(--muted); font-size: 15px; }
+  code { font: 14px var(--mono); background: #0c0d18; border: 1px solid var(--line); padding: 1px 6px; border-radius: 5px; color: var(--glow); }
+
+  footer { margin-top: 70px; padding: 30px 0 46px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14.5px; }
+  footer p { margin: 6px 0; }
+</style>
+</head>
+<body>
+
+<nav class="top">
+  <div class="wrap">
+    <a class="brand" href="./"><img src="screenshots/mascot.png" alt="">HorizonOS</a>
+    <a class="link" href="./#tour">Tour</a>
+    <a class="link" href="./#editions">Editions</a>
+    <a class="link" href="https://github.com/NumberizeGaming/HorizonOS">GitHub</a>
+  </div>
+</nav>
+
+<div class="wrap">
+  <h1>Try it in your browser</h1>
+  <p class="sub">This page runs a whole emulated PC, and HorizonOS boots on it just as it would on a real computer.
+    Nothing is installed, and nothing leaves your browser. Pick an edition and press Start.</p>
+
+  <div class="editions">
+    <button class="edition on" data-iso="HorizonOS-Mini-2.0.iso" data-name="HorizonOS Mini 2.0">
+      <b>HorizonOS Mini 2.0</b>
+      <span>The 32-bit command line edition. Type <code>help</code> to see everything it can do.</span>
+    </button>
+    <button class="edition" data-iso="openHorizon-1.0.iso" data-name="openHorizon 1.0">
+      <b>openHorizon 1.0</b>
+      <span>The bare-bones, open-source edition: just a shell and the file commands.
+        <a href="https://github.com/NumberizeGaming/openHorizon">Source on GitHub</a>.</span>
+    </button>
+  </div>
+
+  <div class="pc">
+    <div class="bar">
+      <span class="status" id="status">Not started</span>
+      <button id="restart" disabled>Restart</button>
+      <button id="cad" disabled title="Send Ctrl+Alt+Del">Ctrl+Alt+Del</button>
+      <button id="full" disabled>Full screen</button>
+    </div>
+    <div id="screen">
+      <div></div>
+      <canvas></canvas>
+      <div class="idle" id="idle">
+        <img src="screenshots/mascot.png" alt="">
+        <button id="start">Start HorizonOS Mini 2.0</button>
+        <span>About 4 MB to load the first time.</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="tips">
+    <div class="tip"><b>Typing</b><p>Click the screen first, then type. Your keys go to the emulated PC until you click outside it.</p></div>
+    <div class="tip"><b>Speed</b><p>The PC is emulated in JavaScript and WebAssembly, so it's slower than the real thing. A desktop browser works best.</p></div>
+    <div class="tip"><b>The full desktop</b><p>HorizonOS 1.4's desktop is best on a real PC or in a virtual machine:
+      <a href="./#try">here's how</a>.</p></div>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap">
+    <p><b>HorizonOS</b> by <a href="https://github.com/NumberizeGaming">NumberizeGaming</a></p>
+    <p>The PC is emulated by <a href="https://github.com/copy/v86">v86</a> (BSD licence, <a href="v86/LICENSE-v86.txt">text</a>),
+      with SeaBIOS and the VGA BIOS from v86 (LGPL 3, <a href="v86/LICENSE-BIOS-LGPL3.txt">text</a>; source at
+      <a href="https://www.seabios.org/">seabios.org</a>, built with <a href="https://github.com/copy/v86/tree/master/bios">v86's settings</a>).</p>
+  </div>
+</footer>
+
+<script src="v86/libv86.js"></script>
+<script>
+  const statusEl = document.getElementById('status');
+  const screenEl = document.getElementById('screen');
+  const idle = document.getElementById('idle');
+  const startBtn = document.getElementById('start');
+  const restartBtn = document.getElementById('restart');
+  const cadBtn = document.getElementById('cad');
+  const fullBtn = document.getElementById('full');
+  let edition = document.querySelector('.edition.on');
+  let emulator = null;
+
+  function setStatus(text, kind) { statusEl.textContent = text; statusEl.className = 'status ' + (kind || ''); }
+
+  function start() {
+    if (emulator) { emulator.destroy(); emulator = null; }
+    idle.style.display = 'none';
+    setStatus('Loading ' + edition.dataset.name + '...', 'loading');
+    emulator = new V86({
+      wasm_path: 'v86/v86.wasm',
+      memory_size: 64 * 1024 * 1024,
+      vga_memory_size: 8 * 1024 * 1024,
+      screen: { container: screenEl, use_graphical_text: true },   // text mode drawn with the PC's own font
+      bios: { url: 'v86/seabios.bin' },
+      vga_bios: { url: 'v86/vgabios.bin' },
+      cdrom: { url: edition.dataset.iso },
+      boot_order: 0x123,                    // the CD first
+      autostart: true,
+    });
+    emulator.add_listener('emulator-ready', () => {
+      setStatus(edition.dataset.name + ' is running', 'running');
+      restartBtn.disabled = cadBtn.disabled = fullBtn.disabled = false;
+    });
+    emulator.add_listener('download-error', () => setStatus('Couldn’t load ' + edition.dataset.iso + '. Try reloading the page.'));
+  }
+
+  // picking an edition: before the start it changes the button, after it restarts with the new one
+  for (const b of document.querySelectorAll('.edition')) {
+    b.addEventListener('click', e => {
+      if (e.target.closest('a')) return;
+      edition.classList.remove('on'); b.classList.add('on'); edition = b;
+      startBtn.textContent = 'Start ' + b.dataset.name;
+      if (emulator) start();
+    });
+  }
+  startBtn.addEventListener('click', start);
+  restartBtn.addEventListener('click', start);
+  cadBtn.addEventListener('click', () => { if (emulator) emulator.keyboard_send_scancodes([0x1D, 0x38, 0x53, 0xD3, 0xB8, 0x9D]); });
+  fullBtn.addEventListener('click', () => { if (screenEl.requestFullscreen) screenEl.requestFullscreen(); });
+</script>
+</body>
+</html>
