@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Horizon Key Guide – HorizonOS</title>
+<meta name="description" content="Everything the Horizon key does in HorizonOS 1.5 and Horizon UI Vibrance: opening apps, snapping windows, emoji and more.">
+<link rel="icon" href="screenshots/mascot.png">
+<style>
+  :root {
+    --night: #140f26;
+    --card: #1e1836;
+    --line: #362c5c;
+    --text: #efeaff;
+    --muted: #b3a9d6;
+    --violet: #7c5cff;
+    --pink: #ff46a0;
+    --mono: ui-monospace, "Cascadia Mono", Consolas, "DejaVu Sans Mono", Menlo, monospace;
+    --sans: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--night); color: var(--text); font: 17px/1.6 var(--sans); }
+  a { color: #ffb4dc; }
+  a:hover { color: #fff; }
+  img { max-width: 100%; height: auto; display: block; }
+  .wrap { max-width: 1000px; margin: 0 auto; padding: 0 24px; }
+
+  nav.top { position: sticky; top: 0; z-index: 10; background: rgba(20, 15, 38, .85); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+  nav.top .wrap { display: flex; align-items: center; gap: 22px; height: 56px; }
+  nav.top .brand { display: flex; align-items: center; gap: 10px; font: 700 18px var(--mono); color: var(--text); text-decoration: none; margin-right: auto; }
+  nav.top .brand img { width: 28px; height: 28px; image-rendering: pixelated; background: #fff; border-radius: 50%; }
+  nav.top a.link { color: var(--muted); text-decoration: none; font-size: 15px; }
+  nav.top a.link:hover { color: var(--text); }
+  @media (max-width: 640px) { nav.top a.link.optional { display: none; } }
+
+  /* the Vibrance wallpaper, more or less */
+  header.hero { position: relative; overflow: hidden; padding: 80px 0 90px;
+    background: radial-gradient(circle at 15% 20%, #ff4fb0 0, transparent 45%),
+                radial-gradient(circle at 85% 15%, #3cbcff 0, transparent 40%),
+                radial-gradient(circle at 75% 90%, #ff8a32 0, transparent 40%),
+                radial-gradient(circle at 25% 95%, #7a4cff 0, transparent 50%),
+                linear-gradient(160deg, #3a1f86, #22134d); }
+  .hero h1 { font: 700 clamp(38px, 7vw, 68px)/1.05 var(--mono); margin: 0 0 18px; letter-spacing: -1px; }
+  .hero p.lead { font-size: clamp(18px, 2.2vw, 21px); max-width: 640px; margin: 0; color: #fff; }
+  .pill { display: inline-block; font: 600 13px var(--mono); letter-spacing: 1px; text-transform: uppercase; padding: 6px 14px; border-radius: 99px;
+    background: rgba(255,255,255,.18); border: 1px solid rgba(255,255,255,.35); backdrop-filter: blur(6px); margin-bottom: 22px; }
+
+  section { padding: 70px 0 0; }
+  h2 { font: 700 30px/1.2 var(--mono); margin: 0 0 10px; }
+  h2 .num { color: var(--pink); margin-right: 10px; }
+  section > .wrap > p { color: var(--muted); max-width: 700px; }
+
+  /* keycaps */
+  kbd { display: inline-flex; align-items: center; gap: 6px; min-width: 34px; justify-content: center; padding: 3px 11px; border-radius: 8px;
+    font: 600 15px var(--mono); color: #2a2440; background: #fff; box-shadow: 0 3px 0 #c4bedc; white-space: nowrap; }
+  kbd.hz { color: #fff; background: linear-gradient(90deg, var(--violet), var(--pink)); box-shadow: 0 3px 0 #4a2aa0; }
+  kbd.hz::before { content: ""; width: 13px; height: 7px; border-radius: 7px 7px 0 0; background: #ffe08c; box-shadow: 0 2px 0 -1px #fff; }
+  .plus { color: var(--muted); margin: 0 6px; font-family: var(--mono); }
+
+  .keys { display: grid; grid-template-columns: max-content 1fr; gap: 14px 28px; align-items: center; margin: 26px 0 0;
+    background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 26px 28px; }
+  .keys dt { display: flex; align-items: center; }
+  .keys dd { margin: 0; }
+  @media (max-width: 600px) { .keys { grid-template-columns: 1fr; gap: 6px; } .keys dd { margin-bottom: 12px; color: var(--muted); } }
+
+  .try { margin: 20px 0 0; padding: 14px 20px; border-left: 4px solid var(--violet); border-radius: 12px; background: rgba(124, 92, 255, .16); }
+  .try b { color: #fff; }
+
+  .window { border-radius: 14px; overflow: hidden; border: 1px solid var(--line); box-shadow: 0 30px 70px rgba(0,0,0,.5); margin-top: 30px; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+  @media (max-width: 760px) { .two { grid-template-columns: 1fr; } }
+  figure { margin: 0; }
+  figcaption { color: var(--muted); font-size: 14.5px; margin-top: 10px; }
+
+  footer { margin-top: 90px; padding: 30px 0 40px; border-top: 1px solid var(--line); color: var(--muted); font-size: 15px; }
+</style>
+</head>
+<body>
+
+<nav class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html"><img src="screenshots/mascot.png" alt="">HorizonOS</a>
+    <a class="link optional" href="#start">Basics</a>
+    <a class="link optional" href="#windows">Windows</a>
+    <a class="link optional" href="#emoji">Emoji</a>
+    <a class="link" href="#cheat">Cheat sheet</a>
+    <a class="link" href="index.html">Home</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="pill">New in HorizonOS 1.5 · Horizon UI Vibrance 1.0</div>
+    <h1>The Horizon Key Guide</h1>
+    <p class="lead">One key gets you almost anywhere in HorizonOS. This guide shows you what it does, a chapter at a time.
+      The same guide is built into HorizonOS: press <kbd class="hz">Horizon</kbd><span class="plus">+</span><kbd>/</kbd> to open it.</p>
+  </div>
+</header>
+
+<section id="start">
+  <div class="wrap">
+    <h2><span class="num">1</span>Meet the Horizon key</h2>
+    <p>The Horizon key sits between Ctrl and Alt, bottom left on your keyboard. Lots of keyboards print a window logo on it,
+      and some say Win or Super. In HorizonOS it's the Horizon key.</p>
+    <p>To use a shortcut, hold the Horizon key down, tap the other key, then let go of both. Tap the Horizon key on its own to open Start.</p>
+    <dl class="keys">
+      <dt><kbd class="hz">Horizon</kbd></dt><dd>Open or close Start</dd>
+      <dt><kbd class="hz">Horizon</kbd><span class="plus">+</span><kbd>L</kbd></dt><dd>Lock the screen</dd>
+    </dl>
+    <div class="try"><b>Try it:</b> tap the Horizon key, then type the start of an app's name, such as <i>pai</i> for Paint, and press Enter.</div>
+    <div class="two">
+      <figure class="window"><img src="screenshots/vibrance-start.png" alt="The Start menu in Horizon UI Vibrance: a frosted glass panel with a greeting, a search box and app tiles" width="1024" height="768"></figure>
+      <figure class="window"><img src="screenshots/keyguide.png" alt="The Horizon Key Guide app, showing the Practice page with ticks next to shortcuts already used" width="1024" height="768"></figure>
+    </div>
+  </div>
+</section>
+
+<section id="apps">
+  <div class="wrap">
+    <h2><span class="num">2</span>Opening apps</h2>
+    <p>Hold the Horizon key and press a letter to open an app straight away.</p>
+    <dl class="keys">
+      <dt><kbd class="hz">Horizon</kbd><span class="plus">+</span><kbd>E</kbd></dt><dd>Files (E for Explore)</dd>
+      <dt><kbd class="hz">Horizon</kbd><span class="plus">+</span><kbd>T</kbd></dt><dd>Terminal</dd>
+      <dt><kbd class="hz">Horizon</kbd><span class="plus">+</span><kbd>B</kbd></dt><dd>Browser</dd>
+      <dt><kbd class="hz">Horizon</kbd><span class="plus">+</span><kbd>S</kbd></dt><dd>Settings</dd>
+      <dt><kbd class="hz">Horizon</kbd><span class="plus">+</span><kbd>/</kbd></dt><dd>The Horizon Key Guide, any time</dd>
+    </dl>
+  </div>
+</section>
+
+<section id="windows">
+  <div class="wrap">
+    <h2><span class="num">3</span>Moving windows around</h2>
+    <p>Put two windows side by side, fill the screen, or clear everything away for a moment.</p>
+    <dl class="keys">
+      <dt><kbd class="hz">Horizon</kbd><span class="plus">+</span><kbd>←</kbd></dt><dd>Snap the window to the left half</dd>
+      <dt><kbd class="hz">Horizon</kbd><span class="plus">+</span><kbd>→</kbd></dt><dd>Snap it to the right half</dd>
+      <dt><kbd class="hz">Horizon</kbd><span class="plus">+</span><kbd>↑</kbd></dt><dd>Make it fill the screen</dd>
+      <dt><kbd class="hz">Horizon</kbd><span class="plus">+</span><kbd>↓</kbd></dt><dd>Put it back the way it was, or tuck it away</dd>
+      <dt><kbd class="hz">Horizon</kbd><span class="plus">+</span><kbd>Tab</kbd></dt><dd>Switch to another window</dd>
+      <dt><kbd class="hz">Horizon</kbd><span class="plus">+</span><kbd>D</kbd></dt><dd>Show the desktop; press it again to bring the windows back</dd>
+    </dl>
+    <div class="try"><b>Try it:</b> open Paint and the Terminal, then press Horizon + ← in one and Horizon + → in the other.</div>
+  </div>
+</section>
+
+<section id="emoji">
+  <div class="wrap">
+    <h2><span class="num">4</span>Emoji</h2>
+    <p>HorizonOS has 52 of its own kawaii emoji faces, drawn pixel by pixel.</p>
+    <dl class="keys">
+      <dt><kbd class="hz">Horizon</kbd><span class="plus">+</span><kbd>Shift</kbd></dt><dd>Open the emoji picker</dd>
+    </dl>
+    <p>Type to search (try <i>cool</i> or <i>love</i>), choose one with the arrow keys and Enter, or just click it. Esc closes the picker.
+      The emoji you use most wait for you under Recently used. Emoji are saved as ordinary UTF-8 text, so a note with an emoji in it
+      shows the same face on other computers.</p>
+    <figure class="window" style="max-width: 640px"><img src="screenshots/emoji-picker.png" alt="The emoji picker: a glass panel with a search box and a grid of round pixel-art faces" width="1024" height="768"></figure>
+  </div>
+</section>
+
+<section id="cheat">
+  <div class="wrap">
+    <h2><span class="num">5</span>Cheat sheet</h2>
+    <p>Everything on one page. In HorizonOS, the guide's Practice chapter ticks each one off as you use it.</p>
+    <dl class="keys">
+      <dt><kbd class="hz">Horizon</kbd></dt><dd>Start</dd>
+      <dt><kbd class="hz">Horizon</kbd><span class="plus">+</span><kbd>E</kbd></dt><dd>Files</dd>
+      <dt><kbd class="hz">Horizon</kbd><span class="plus">+</span><kbd>T</kbd></dt><dd>Terminal</dd>
+      <dt><kbd class="hz">Horizon</kbd><span class="plus">+</span><kbd>B</kbd></dt><dd>Browser</dd>
+      <dt><kbd class="hz">Horizon</kbd><span class="plus">+</span><kbd>S</kbd></dt><dd>Settings</dd>
+      <dt><kbd class="hz">Horizon</kbd><span class="plus">+</span><kbd>D</kbd></dt><dd>Show the desktop</dd>
+      <dt><kbd class="hz">Horizon</kbd><span class="plus">+</span><kbd>←</kbd>&nbsp;<kbd>→</kbd></dt><dd>Snap left or right</dd>
+      <dt><kbd class="hz">Horizon</kbd><span class="plus">+</span><kbd>↑</kbd>&nbsp;<kbd>↓</kbd></dt><dd>Fill the screen, put back</dd>
+      <dt><kbd class="hz">Horizon</kbd><span class="plus">+</span><kbd>Tab</kbd></dt><dd>Switch windows</dd>
+      <dt><kbd class="hz">Horizon</kbd><span class="plus">+</span><kbd>L</kbd></dt><dd>Lock</dd>
+      <dt><kbd class="hz">Horizon</kbd><span class="plus">+</span><kbd>Shift</kbd></dt><dd>Emoji</dd>
+      <dt><kbd class="hz">Horizon</kbd><span class="plus">+</span><kbd>/</kbd></dt><dd>This guide</dd>
+    </dl>
+    <p style="margin-top: 26px">These work the same way in ParadiseOS 1.2, which is HorizonOS on Arch Linux.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p><b>HorizonOS</b> by <a href="https://github.com/NumberizeGaming">NumberizeGaming</a> · <a href="index.html">Back to the home page</a></p>
+  </div>
+</footer>
+
+</body>
+</html>
