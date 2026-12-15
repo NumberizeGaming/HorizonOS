@@ -1,24 +1,42 @@
-# HorizonOS
-HorizonOS is a OS that i vibe-coded with Claude (Unfortunately).
+# 🌅 HorizonOS
 
-HorizonOS was created for fun. I do not intend to use AI for serious stuff.
-If you enjoy HorizonOS anyway and want to contribute. I may add another repository for HorizonOS contributors.
-If you hevaily dislike AI slop. i advise you do NOT use HorizonOS.
+An experimental operating system vibe-coded with Claude *(unfortunately)*. 
 
-# HorizonOS Mini
-HorizonOS Mini is a CLI-based version of HorizonOS, it gets updates before the GUI version.
-HorizonOS Mini is meant for advanced devices.
+Built purely for fun—zero intention of using AI for serious production work or taking over 40% of the PC market. 
 
-Q&A
+> ⚠️ **Disclaimer:** If you heavily dislike AI-generated code ("AI slop"), I strongly advise you **not** to use HorizonOS. Save yourself the headache!
 
-Q: How can i install HorizonOS to my hard drive?
-A: Yeah, that's the thing. You don't. You can't install HorizonOS to your hard drive at this moment, as it does not include an installer yet. I may never add one, as again. HorizonOS was made for fun, not to dominate like 40% of the PC industry. You probably have to deal with using Ventoy or Etcher for now.
+---
 
-Q: I inserted by hard drive but it says it's not FAT, help!
-A: HorizonOS only supports USB drives formatted in FAT at this moment. Wait a bit, I may add it.
+## 💻 Editions
 
-Q: AI slop! AI slop!
-A: If you hate AI that much, just dont use HorizonOS. I cant keep up with AI haters, it's best you just not use HorizonOS than yell into my ear about it being made with AI. You have other important stuff in your life other than hating on AI generated stuff anyway.
+### **HorizonOS** *(Standard)*
+The flagship GUI experience. Made for tinkering, booting from USB, and seeing how far a weekend vibe-coding session can go.
 
-Q: I want to contribute to HorizonOS with my own repository.
-A: You may contribute to HorizonOS with your own repository, and if I find it fascinating enough, I will add it to the official HorizonOS Contributors repository myself. If you dont want me to add this to the official repository, please say so.
+### **HorizonOS Mini**
+A lightweight, CLI-based version of HorizonOS built for advanced devices. 
+* **Bleeding Edge:** Gets new features and updates *before* the main GUI version.
+
+---
+
+## 🤝 Contributing
+
+Enjoying the chaos and want to build on top of it? 
+* You're welcome to fork or create your own repository for HorizonOS.
+* If your project is fascinating enough, I’ll feature it in the official **HorizonOS Contributors** repository. *(If you'd prefer to keep it separate, just let me know!)*
+
+---
+
+## ❓ FAQ
+
+**Q: How do I install HorizonOS to my hard drive?**  
+**A:** That's the neat part—you don't. There is no installer yet (and there might never be one). For now, flash it to a USB drive using tools like **Ventoy** or **Etcher** and run it live.
+
+**Q: I plugged in my drive and it says it's not FAT. Help!**  
+**A:** HorizonOS currently only supports USB drives formatted as **FAT**. Sit tight—support for other file systems might drop in a future update.
+
+**Q: "AI slop! AI slop!"**  
+**A:** If you hate AI that much, just close the tab and move on. I don't have the energy to argue with AI haters—go spend your time on things you actually enjoy instead of yelling at a hobby project.
+
+**Q: Can I contribute to HorizonOS with my own repository?**  
+**A:** Yes! Spin up your own repo, and if it catches my eye, I'll add it to the official contributors list myself. Just give me a heads-up if you don't want it listed.
