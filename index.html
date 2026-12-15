@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HorizonOS – a little operating system made for fun</title>
+<meta name="description" content="HorizonOS is a hobby operating system with its own desktop, web browser, games and apps. Boots from a USB drive or in a virtual machine.">
+<link rel="icon" href="screenshots/mascot.png">
+<style>
+  :root {
+    --night: #121322;
+    --dusk: #282e3e;
+    --plum: #46506a;
+    --sun: #ff9a3c;
+    --glow: #ffdc8c;
+    --sky: #2f6fdc;
+    --text: #e9ebf3;
+    --muted: #a9afc2;
+    --card: #1b1e30;
+    --line: #2e3350;
+    --mono: ui-monospace, "Cascadia Mono", Consolas, "DejaVu Sans Mono", Menlo, monospace;
+    --sans: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--night); color: var(--text); font: 17px/1.6 var(--sans); }
+  a { color: var(--glow); }
+  a:hover { color: #fff; }
+  img { max-width: 100%; height: auto; display: block; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+
+  /* top bar */
+  nav.top { position: sticky; top: 0; z-index: 10; background: rgba(18, 19, 34, .88); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+  nav.top .wrap { display: flex; align-items: center; gap: 22px; height: 56px; }
+  nav.top .brand { display: flex; align-items: center; gap: 10px; font: 700 18px var(--mono); color: var(--text); text-decoration: none; margin-right: auto; }
+  nav.top .brand img { width: 28px; height: 28px; image-rendering: pixelated; background: #fff; border-radius: 50%; }
+  nav.top a.link { color: var(--muted); text-decoration: none; font-size: 15px; }
+  nav.top a.link:hover { color: var(--text); }
+  @media (max-width: 640px) { nav.top a.link.optional { display: none; } }
+
+  /* hero: the HorizonOS sunset */
+  header.hero { position: relative; overflow: hidden; padding: 84px 0 0;
+    background: linear-gradient(180deg, #1c2557 0%, #4d4a77 32%, #a86a6c 58%, #f0915a 78%, #ffb067 100%); }
+  .hero .sun { position: absolute; left: 74%; bottom: 40px; width: 300px; height: 300px; margin-left: -150px; border-radius: 50%;
+    background: radial-gradient(circle at 50% 50%, #ffe3a0 0%, #ffb24f 45%, #ff8a2e 70%, rgba(255,138,46,0) 72%); }
+  .hero .hills { position: absolute; left: 0; right: 0; bottom: 0; height: 190px; }
+  .hero .content { position: relative; z-index: 2; padding-bottom: 210px; }
+  .hero h1 { font: 700 clamp(44px, 8vw, 84px)/1 var(--mono); margin: 0 0 18px; letter-spacing: -1px; text-shadow: 0 3px 0 rgba(0,0,0,.25); }
+  .hero p.lead { font-size: clamp(18px, 2.3vw, 22px); max-width: 620px; margin: 0 0 30px; color: #fff; text-shadow: 0 1px 2px rgba(0,0,0,.35); }
+  .buttons { display: flex; flex-wrap: wrap; gap: 12px; }
+  .btn { display: inline-block; padding: 12px 22px; border-radius: 10px; font: 600 16px var(--sans); text-decoration: none; }
+  .btn.primary { background: var(--sky); color: #fff; box-shadow: 0 4px 0 #1d4ca3; }
+  .btn.primary:hover { background: #3b7cec; color: #fff; }
+  .btn.ghost { background: rgba(18,19,34,.55); color: #fff; border: 1px solid rgba(255,255,255,.35); }
+  .btn.ghost:hover { background: rgba(18,19,34,.8); }
+  .shot { position: relative; z-index: 3; margin: -170px auto 0; max-width: 900px; }
+  .window { border-radius: 10px; overflow: hidden; border: 1px solid #3a4060; box-shadow: 0 30px 70px rgba(0,0,0,.55); background: #000; }
+  .window img { image-rendering: auto; width: 100%; }
+
+  section { padding: 84px 0 0; }
+  h2 { font: 700 34px/1.2 var(--mono); margin: 0 0 12px; }
+  h2 + p.sub { color: var(--muted); margin: 0 0 36px; max-width: 680px; }
+  h3 { font-size: 20px; margin: 0 0 8px; }
+
+  /* feature rows */
+  .feature { display: grid; grid-template-columns: 1.15fr 1fr; gap: 40px; align-items: center; margin-bottom: 70px; }
+  .feature.flip { grid-template-columns: 1fr 1.15fr; }
+  .feature.flip .window { order: 2; }
+  .feature ul { padding-left: 20px; margin: 10px 0 0; color: var(--muted); }
+  .feature li { margin: 4px 0; }
+  .feature li b { color: var(--text); font-weight: 600; }
+  .kicker { font: 600 13px var(--mono); text-transform: uppercase; letter-spacing: 1.5px; color: var(--sun); margin-bottom: 8px; }
+  @media (max-width: 820px) { .feature, .feature.flip { grid-template-columns: 1fr; } .feature.flip .window { order: 0; } }
+
+  /* cards */
+  .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+  @media (min-width: 1000px) { .grid { grid-template-columns: repeat(4, 1fr); } }
+  @media (max-width: 560px) { .grid { grid-template-columns: 1fr; } }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 22px; }
+  .card p { margin: 6px 0 0; color: var(--muted); font-size: 15.5px; }
+  .card .tag { display: inline-block; font: 600 12px var(--mono); padding: 3px 8px; border-radius: 6px; margin-bottom: 10px; }
+  .tag.out { background: rgba(90, 220, 130, .15); color: #7de3a0; }
+  .tag.soon { background: rgba(169, 175, 194, .14); color: var(--muted); }
+  .card .file { font: 13px var(--mono); color: var(--glow); margin-top: 10px; }
+
+  /* mascot */
+  .mascot { display: grid; grid-template-columns: auto 1fr; gap: 34px; align-items: center; background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 30px; }
+  .mascot .face { width: 150px; height: 150px; border-radius: 50%; background: #fff; image-rendering: pixelated; cursor: pointer; transition: transform .15s; }
+  .mascot .face:hover { transform: translateY(-6px) rotate(-4deg); }
+  .mascot p { margin: 6px 0 0; color: var(--muted); }
+  @media (max-width: 560px) { .mascot { grid-template-columns: 1fr; justify-items: center; text-align: center; } }
+
+  /* steps */
+  ol.steps { counter-reset: s; list-style: none; padding: 0; margin: 0; display: grid; gap: 14px; }
+  ol.steps li { counter-increment: s; position: relative; padding: 18px 20px 18px 66px; background: var(--card); border: 1px solid var(--line); border-radius: 12px; }
+  ol.steps li::before { content: counter(s); position: absolute; left: 20px; top: 16px; width: 32px; height: 32px; border-radius: 50%; background: var(--sun); color: var(--night); font: 700 16px/32px var(--mono); text-align: center; }
+  ol.steps li p { margin: 4px 0 0; color: var(--muted); }
+  code { font: 14.5px var(--mono); background: #0c0d18; border: 1px solid var(--line); padding: 1px 6px; border-radius: 5px; color: var(--glow); }
+
+  /* FAQ */
+  details { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px 20px; margin-bottom: 12px; }
+  summary { cursor: pointer; font-weight: 600; }
+  details p { color: var(--muted); margin: 10px 0 0; }
+
+  .note { border-left: 4px solid var(--sun); background: rgba(255,154,60,.08); padding: 14px 18px; border-radius: 0 10px 10px 0; color: var(--text); }
+  footer { margin-top: 90px; padding: 34px 0 50px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14.5px; }
+  footer p { margin: 6px 0; }
+</style>
+</head>
+<body>
+
+<nav class="top">
+  <div class="wrap">
+    <a class="brand" href="#"><img src="screenshots/mascot.png" alt="">HorizonOS</a>
+    <a class="link optional" href="#tour">Tour</a>
+    <a class="link optional" href="#editions">Editions</a>
+    <a class="link" href="#try">Try it</a>
+    <a class="link optional" href="#faq">FAQ</a>
+    <a class="link" href="https://github.com/NumberizeGaming/HorizonOS">GitHub</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="sun"></div>
+  <svg class="hills" viewBox="0 0 1200 190" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 40 L230 80 L460 25 L690 80 L920 25 L1200 75 L1200 190 L0 190 Z" fill="#46395e"/>
+    <path d="M0 110 L130 140 L360 95 L580 140 L800 95 L1010 135 L1200 100 L1200 190 L0 190 Z" fill="#2a2140"/>
+    <path d="M0 170 L1200 170 L1200 190 L0 190 Z" fill="#121322"/>
+  </svg>
+  <div class="wrap content">
+    <h1>HorizonOS</h1>
+    <p class="lead">A little operating system made for fun. It has its own desktop, web browser, games and apps,
+      and it boots from a USB stick or a virtual machine in seconds.</p>
+    <div class="buttons">
+      <a class="btn primary" href="https://github.com/NumberizeGaming/HorizonOS/releases/latest">Download the latest version</a>
+      <a class="btn ghost" href="#tour">Take the tour</a>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="shot">
+    <div class="window"><img src="screenshots/desktop.png" alt="The HorizonOS desktop: app icons on a sunset wallpaper, with a taskbar at the bottom" width="1024" height="768"></div>
+  </div>
+
+  <section id="tour">
+    <h2>A quick tour</h2>
+    <p class="sub">Everything here is HorizonOS's own code: the windows, the mouse pointer, the network,
+      the file system and the apps. No Windows, no Linux, no Mac underneath.</p>
+
+    <div class="feature">
+      <div class="window"><img src="screenshots/start.png" alt="The start menu listing every app" loading="lazy" width="1024" height="768"></div>
+      <div>
+        <div class="kicker">The desktop</div>
+        <h3>Windows, a start menu and a taskbar</h3>
+        <ul>
+          <li><b>Move, resize, minimize</b> and maximize windows, and switch with Alt+Tab.</li>
+          <li><b>A lock screen</b> with a big clock, and settings for the wallpaper, colours and more.</li>
+          <li><b>Files</b>: open USB drives and disks (FAT), create, rename and delete files.</li>
+          <li><b>Apps</b>: Terminal, Text Editor, Paint, Image Viewer, Music Player (MP3 and WAV),
+            Calculator, Clock, Task Manager and a hardware report.</li>
+          <li><b>Extra apps</b> come as <code>.hzapp</code> files that you can write yourself.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="feature flip">
+      <div class="window"><img src="screenshots/browser.png" alt="The Horizon Browser showing the Wikipedia article about sunsets, with a photo" loading="lazy" width="1024" height="768"></div>
+      <div>
+        <div class="kicker">New in 1.4</div>
+        <h3>A real web browser</h3>
+        <ul>
+          <li><b>Secure https:// sites</b>, with their certificates checked. A padlock shows when a site is secure.</li>
+          <li><b>Pictures</b>: PNG, JPEG, GIF and BMP.</li>
+          <li><b>Forms</b> you can type into, so searching and logging in work.</li>
+          <li><b>Tables</b>, <b>find on the page</b> (Ctrl+F), <b>bookmarks</b> (Ctrl+D) and back/forward.</li>
+          <li>No JavaScript, so pages look a bit like the early web, and they load fast.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="feature">
+      <div class="window"><img src="screenshots/games.png" alt="Minesweeper and 2048 open side by side" loading="lazy" width="1024" height="768"></div>
+      <div>
+        <div class="kicker">Games</div>
+        <h3>Something to do on a slow afternoon</h3>
+        <ul>
+          <li><b>Minesweeper</b> with three sizes.</li>
+          <li><b>2048</b>, with undo for when you slip.</li>
+          <li><b>Sudoku</b> with a puzzle generator, and <b>Snake</b>.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="mascot">
+      <img class="face" id="face" src="screenshots/mascot.png" alt="The HorizonOS mascot: a round white face with green closed eyes" width="150" height="150" title="Boop!">
+      <div>
+        <div class="kicker">Meet the mascot</div>
+        <h3>Every operating system needs a cute mascot</h3>
+        <p>HorizonOS has one too. Open <b>About</b> from the start menu and click it: it hops and changes
+          its face. There are seven expressions to find.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="editions">
+    <h2>The HorizonOS family</h2>
+    <p class="sub">One project, several flavours. The two you can download today are on the
+      <a href="https://github.com/NumberizeGaming/HorizonOS/releases/latest">releases page</a>.</p>
+    <div class="grid">
+      <div class="card">
+        <span class="tag out">Download now</span>
+        <h3>HorizonOS 1.4</h3>
+        <p>The main edition with the desktop, browser, apps and games. Runs on PCs and in virtual machines.</p>
+        <div class="file">HorizonOS-1.4.iso</div>
+      </div>
+      <div class="card">
+        <span class="tag out">Download now</span>
+        <h3>HorizonOS Mini 2.0</h3>
+        <p>Command line first: a fast text-mode system with drive letters, a text editor, games, a music
+          player and networking. It gets new features before the desktop does.</p>
+        <div class="file">HorizonOS-Mini-2.0.iso</div>
+      </div>
+      <div class="card">
+        <span class="tag soon">Not released yet</span>
+        <h3>ParadiseOS</h3>
+        <p>The HorizonOS desktop running on top of the Linux kernel, so it works with more network cards,
+          disks and sound cards.</p>
+      </div>
+      <div class="card">
+        <span class="tag soon">Not released yet</span>
+        <h3>HorizonOS Pocket</h3>
+        <p>Mini for the Raspberry Pi Zero 2 W. Copy it to an SD card, plug in a keyboard and a screen, and you're in.</p>
+      </div>
+    </div>
+
+    <div class="feature" style="margin-top:56px">
+      <div class="window"><img src="screenshots/mini2.png" alt="HorizonOS Mini 2.0 listing its commands in a text-mode terminal" loading="lazy" width="720" height="400"></div>
+      <div>
+        <div class="kicker">HorizonOS Mini 2.0</div>
+        <h3>For people who like typing</h3>
+        <ul>
+          <li>Type <code>help</code> to see every command, sorted into groups.</li>
+          <li>Drives get letters like <code>C:</code>, and <code>edit</code> opens a full-screen text editor.</li>
+          <li><code>http</code> reads a web page, and <code>wget</code> saves one to disk.</li>
+          <li>Sudoku, Snake, 2048 and a number-guessing game.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="try">
+    <h2>Try it</h2>
+    <p class="sub">There's no installer: HorizonOS runs straight from the USB stick or the disc image,
+      and it doesn't touch your hard drive.</p>
+    <ol class="steps">
+      <li><b>Download an ISO</b> from the <a href="https://github.com/NumberizeGaming/HorizonOS/releases/latest">releases page</a>.
+        <p>Choose <code>HorizonOS-1.4.iso</code> for the desktop, or <code>HorizonOS-Mini-2.0.iso</code> for the command line.</p></li>
+      <li><b>The easy way: use a virtual machine.</b>
+        <p>Create a new machine in VirtualBox, VMware or QEMU, choose "Other" as the type, give it 256 MB of memory
+          and attach the ISO as its CD drive. Nothing on your PC changes.</p></li>
+      <li><b>On a real PC: use a USB stick.</b>
+        <p>Copy the ISO onto a USB stick with <a href="https://www.ventoy.net/">Ventoy</a>, or write it with
+          <a href="https://etcher.balena.io/">balenaEtcher</a>. Then start the PC from the stick. Your PC needs to be able to start
+          in legacy BIOS mode (often called "CSM" in the firmware settings).</p></li>
+    </ol>
+    <p class="note" style="margin-top:22px">HorizonOS is a hobby project. Have fun with it, but don't keep your only copy of
+      important files on a drive you use with it.</p>
+  </section>
+
+  <section id="faq">
+    <h2>Questions</h2>
+    <p class="sub">The ones people actually ask.</p>
+    <details>
+      <summary>How do I install HorizonOS on my hard drive?</summary>
+      <p>That's the neat part: you don't. There's no installer yet, and there might never be one. Run it from a USB stick or a virtual machine instead.</p>
+    </details>
+    <details>
+      <summary>My USB drive says it's not FAT. Help!</summary>
+      <p>HorizonOS reads and writes drives formatted as FAT (FAT16 or FAT32). Other file systems like NTFS or exFAT might come in a future update.</p>
+    </details>
+    <details>
+      <summary>Was it made with AI?</summary>
+      <p>Yes. HorizonOS was made with Claude, just for fun. If you don't like AI-made projects, that's fine: close the tab
+        and go do something you enjoy. If you're curious, poke around!</p>
+    </details>
+    <details>
+      <summary>Can I make my own apps or my own version?</summary>
+      <p>Yes! Fork the repository or start your own. If your project is fascinating enough, it may be featured in the
+        <a href="https://github.com/NumberizeGaming/HorizonOS-Contributors">HorizonOS Contributors</a> repository. If you'd rather keep it separate, just say so.</p>
+    </details>
+    <details>
+      <summary>Why does my favourite website look plain?</summary>
+      <p>The browser shows pages without JavaScript or style sheets, like early web browsers did. Text-focused sites
+        such as Wikipedia, Hacker News, DuckDuckGo Lite and text.npr.org work best.</p>
+    </details>
+  </section>
+</div>
+
+<footer>
+  <div class="wrap">
+    <p><b>HorizonOS</b> by <a href="https://github.com/NumberizeGaming">NumberizeGaming</a>
+      · <a href="https://www.youtube.com/@NumberizeGaming">YouTube</a></p>
+    <p>Built with help from: BearSSL by Thomas Pornin (secure connections), Mozilla's list of trusted certificate
+      authorities, and minimp3 by Lieff (MP3 playback). ParadiseOS uses the Linux kernel.</p>
+    <p>The browser screenshot shows Wikipedia's article "Sunset" (text and photo under CC BY-SA).</p>
+  </div>
+</footer>
+
+<script>
+  // the mascot hops when you click it, just like in About
+  const face = document.getElementById('face');
+  face.addEventListener('click', () => {
+    face.animate([{ transform: 'translateY(0)' }, { transform: 'translateY(-26px) rotate(6deg)' }, { transform: 'translateY(0)' }],
+                 { duration: 380, easing: 'ease-out' });
+  });
+</script>
+</body>
+</html>
