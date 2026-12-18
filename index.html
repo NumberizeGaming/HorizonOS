@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>HorizonOS â€“ a little operating system made for fun</title>
+<title>HorizonOS – a little operating system made for fun</title>
 <meta name="description" content="HorizonOS is a hobby operating system with its own desktop, web browser, games and apps. Boots from a USB drive or in a virtual machine.">
 <link rel="icon" href="screenshots/mascot.png">
 <style>
@@ -131,7 +131,8 @@
   <div class="wrap content">
     <h1>HorizonOS</h1>
     <p class="lead">A little operating system made for fun. It has its own desktop, web browser, games and apps,
-      and it boots from a USB stick or a virtual machine in seconds.</p>
+      and it boots from a USB stick or a virtual machine in seconds. New in 2.0: install it on your hard disk,
+      pick between two looks, and make your own apps with Serenity Studio.</p>
     <div class="buttons">
       <a class="btn primary" href="https://github.com/NumberizeGaming/HorizonOS/releases/latest">Download the latest version</a>
       <a class="btn ghost" href="try.html">Try it in your browser</a>
@@ -143,7 +144,7 @@
 
 <div class="wrap">
   <div class="shot">
-    <div class="window"><img src="screenshots/desktop.png" alt="The HorizonOS desktop: app icons on a sunset wallpaper, with a taskbar at the bottom" width="1024" height="768"></div>
+    <div class="window"><img src="screenshots/desktop.png" alt="The HorizonOS 2.0 desktop in Horizon UI Vibrance: app icons on a pink and purple wallpaper, with a dock at the bottom" width="1024" height="768"></div>
   </div>
 
   <section id="tour">
@@ -152,23 +153,23 @@
       the file system and the apps. No Windows, no Linux, no Mac underneath.</p>
 
     <div class="feature">
-      <div class="window"><img src="screenshots/start.png" alt="The start menu listing every app" loading="lazy" width="1024" height="768"></div>
+      <div class="window"><img src="screenshots/start.png" alt="The Vibrance start menu listing every app, with HorizonOS 2.0 at the bottom" loading="lazy" width="1024" height="768"></div>
       <div>
         <div class="kicker">The desktop</div>
-        <h3>Windows, a start menu and a taskbar</h3>
+        <h3>Windows, a start menu and a dock</h3>
         <ul>
           <li><b>Move, resize, minimize</b> and maximize windows, and switch with Alt+Tab.</li>
           <li><b>A lock screen</b> with a big clock, and settings for the wallpaper, colours and more.</li>
           <li><b>Files</b>: open USB drives and disks (FAT), create, rename and delete files.</li>
           <li><b>Apps</b>: Terminal, Text Editor, Paint, Image Viewer, Music Player (MP3 and WAV),
-            Calculator, Clock, Task Manager and a hardware report.</li>
-          <li><b>Extra apps</b> come as <code>.hzapp</code> files that you can write yourself.</li>
+            Calculator, Clock, Task Manager, Horizon Blocks, Serenity Studio and a hardware report.</li>
+          <li><b>Extra apps</b> come as <code>.hzapp</code> files from the <a href="https://numberizegaming.github.io/HorizonOS-AppStore/">App Store</a>, or ones you make yourself.</li>
         </ul>
       </div>
     </div>
 
     <div class="feature flip">
-      <div class="window"><img src="screenshots/browser.png" alt="The Horizon Browser showing the Wikipedia article about sunsets, with a photo" loading="lazy" width="1024" height="768"></div>
+      <div class="window"><img src="screenshots/browser.png" alt="The Horizon Browser showing the Wikipedia article about sunsets, with a photo, in HorizonOS 2.0" loading="lazy" width="1024" height="768"></div>
       <div>
         <div class="kicker">Since 1.4</div>
         <h3>A real web browser</h3>
@@ -183,7 +184,65 @@
     </div>
 
     <div class="feature">
-      <div class="window"><img src="screenshots/games.png" alt="Minesweeper and 2048 open side by side" loading="lazy" width="1024" height="768"></div>
+      <div class="window"><img src="screenshots/omicron-activities.png" alt="Horizon UI Omicron: the Activities overview on a green wallpaper, with a search box, a window preview and the dock" loading="lazy" width="1024" height="768"></div>
+      <div>
+        <div class="kicker">New in 2.0</div>
+        <h3>Horizon UI Omicron: a second look</h3>
+        <ul>
+          <li><b>A top bar</b> with Activities, the clock and the system menu, and a <b>dock</b> along the bottom.</li>
+          <li><b>Activities</b> (tap the Horizon key, or push the mouse into the top-left corner) shows every window,
+            with a search box that finds apps as you type.</li>
+          <li>A green wallpaper, and the omicron symbol in About.</li>
+          <li>It's its own download, <code>HorizonOS-2.0-Omicron.iso</code>. Prefer the start menu and taskbar?
+            Horizon UI Vibrance is still there in <code>HorizonOS-2.0.iso</code>.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="feature flip">
+      <div class="window"><img src="screenshots/omicron-about.png" alt="About HorizonOS in Omicron, showing version 2.0 and the green omicron symbol" loading="lazy" width="1024" height="768"></div>
+      <div>
+        <div class="kicker">Omicron</div>
+        <h3>Same apps, new clothes</h3>
+        <p>Omicron and Vibrance are the same HorizonOS underneath: the same browser, files, games and apps,
+          and every <code>.hzapp</code> from the <a href="https://numberizegaming.github.io/HorizonOS-AppStore/">App Store</a> runs on both.
+          Click the omicron symbol in About and see what it does.</p>
+      </div>
+    </div>
+
+    <div class="feature">
+      <div class="window"><img src="screenshots/sakura.png" alt="The Sakura Installer, a pink window with cherry blossoms, asking where on the hard disk to install" loading="lazy" width="1024" height="768"></div>
+      <div>
+        <div class="kicker">New in 2.0</div>
+        <h3>The Sakura Installer</h3>
+        <ul>
+          <li><b>Finally: HorizonOS on your hard disk.</b> Open Sakura Installer from the desktop or the app list.</li>
+          <li><b>Keep what you have.</b> Like Linux installers, it can use a partition of its own or free space next to Windows or Linux.</li>
+          <li><b>The Sakura boot menu</b> lets you pick a system each time the PC starts, and finds Windows on its own.</li>
+          <li>It checks every sector it copies, then reads it all back to make sure.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="feature flip">
+      <div class="window"><img src="screenshots/serenity.png" alt="Serenity Studio with a short Serenity program, and the app it makes running in its own window" loading="lazy" width="1024" height="768"></div>
+      <div>
+        <div class="kicker">New in 2.0</div>
+        <h3>Serenity Studio: make your own apps</h3>
+        <ul>
+          <li><b>Serenity</b> is a small, friendly language made for HorizonOS: a window, some variables, and
+            <code>on draw</code>, <code>on click</code> and <code>on key</code>.</li>
+          <li><b>Press Run</b> and your app opens right away. Mistakes are shown on their line.</li>
+          <li><b>Export app</b> makes a <code>.hzapp</code> you can share, or put in the
+            <a href="https://numberizegaming.github.io/HorizonOS-AppStore/serenity.html">App Store</a>.</li>
+          <li>On Windows? Get <a href="https://github.com/NumberizeGaming/SerenityStudio">Serenity Studio for Windows</a>:
+            it runs your apps in openHorizon.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="feature">
+      <div class="window"><img src="screenshots/games.png" alt="Minesweeper and 2048 open side by side on the Vibrance desktop" loading="lazy" width="1024" height="768"></div>
       <div>
         <div class="kicker">Games</div>
         <h3>Something to do on a slow afternoon</h3>
@@ -200,8 +259,8 @@
       <div>
         <div class="kicker">Meet the mascot</div>
         <h3>Every operating system needs a cute mascot</h3>
-        <p>HorizonOS has one too. Open <b>About</b> from the start menu and click it: it hops and changes
-          its face. There are seven expressions to find.</p>
+        <p>HorizonOS has one too. Open <b>About</b> from the start menu in Vibrance and click it: it hops and changes
+          its face. There are seven expressions to find. (In Omicron, the omicron symbol takes its place.)</p>
       </div>
     </div>
   </section>
@@ -213,9 +272,17 @@
     <div class="grid">
       <div class="card">
         <span class="tag out">Download now</span>
-        <h3>HorizonOS 1.5.2</h3>
-        <p>The main edition with the desktop, browser, apps and games, now with the new Horizon UI Vibrance desktop, emoji and the <a href="guide.html">Horizon key</a> shortcuts. Runs on PCs and in virtual machines. 1.5.2 adds a sunset shutdown animation with its own sound, on top of a much lighter desktop, a fix for a loud speaker noise on some laptops and USB tethering for Android phones.</p>
-        <div class="file">HorizonOS-1.5.2.iso</div>
+        <h3>HorizonOS 2.0</h3>
+        <p>The main edition with Horizon UI Vibrance: a start menu, a dock, the browser, apps, games, emoji and the <a href="guide.html">Horizon key</a> shortcuts.
+          2.0 adds the Sakura Installer and Serenity Studio, and fixes the keyboard and mouse sometimes stopping until a restart.</p>
+        <div class="file">HorizonOS-2.0.iso</div>
+      </div>
+      <div class="card">
+        <span class="tag out">Download now</span>
+        <h3>HorizonOS 2.0 Omicron</h3>
+        <p>Everything in HorizonOS 2.0 with the new Horizon UI Omicron look: a top bar, Activities with search, a dock and a green wallpaper.
+          Install it with Sakura like the other edition.</p>
+        <div class="file">HorizonOS-2.0-Omicron.iso</div>
       </div>
       <div class="card">
         <span class="tag out">Download now</span>
@@ -236,6 +303,12 @@
         <h3>HorizonOS Pocket</h3>
         <p>Mini for the Raspberry Pi Zero 2 W. Copy it to an SD card, plug in a keyboard and a screen, and you're in. Get it from <a href="https://github.com/NumberizeGaming/HorizonOS-Pocket/releases/latest">its own repository</a>.</p>
       </div>
+      <div class="card">
+        <span class="tag out">Open source</span>
+        <h3>openHorizon 1.1</h3>
+        <p>The open-source base of HorizonOS: a shell, a text editor, scripts, a simple grayscale desktop and its own install command.
+          Source and downloads in <a href="https://github.com/NumberizeGaming/openHorizon">its own repository</a>, or <a href="try.html">try it here</a>.</p>
+      </div>
     </div>
 
     <div class="feature" style="margin-top:56px">
@@ -255,13 +328,13 @@
 
   <section id="try">
     <h2>Try it</h2>
-    <p class="sub">There's no installer: HorizonOS runs straight from the USB stick or the disc image,
-      and it doesn't touch your hard drive.</p>
+    <p class="sub">HorizonOS runs straight from the USB stick or the disc image, and it doesn't touch your hard drive
+      unless you ask it to with the Sakura Installer.</p>
     <ol class="steps">
       <li><b>The quickest way: <a href="try.html">try it in your browser</a>.</b>
         <p>HorizonOS Mini 2.0 and openHorizon boot right on the page, on an emulated PC. Nothing to download or install.</p></li>
       <li><b>Download an ISO</b> from the <a href="https://github.com/NumberizeGaming/HorizonOS/releases/latest">releases page</a>.
-        <p>Choose <code>HorizonOS-1.5.2.iso</code> for the desktop, <code>ParadiseOS-1.2.1.iso</code> for the desktop on Arch Linux (64-bit PCs), or <code>HorizonOS-Mini-2.0.iso</code> for the command line.</p></li>
+        <p>Choose <code>HorizonOS-2.0.iso</code> (Vibrance) or <code>HorizonOS-2.0-Omicron.iso</code> for the desktop, <code>ParadiseOS-1.2.1.iso</code> for the desktop on Arch Linux (64-bit PCs), or <code>HorizonOS-Mini-2.0.iso</code> for the command line.</p></li>
       <li><b>The easy way: use a virtual machine.</b>
         <p>Create a new machine in VirtualBox, VMware or QEMU, choose "Other" as the type, give it 256 MB of memory
           and attach the ISO as its CD drive. Nothing on your PC changes.</p></li>
@@ -269,6 +342,10 @@
         <p>Copy the ISO onto a USB stick with <a href="https://www.ventoy.net/">Ventoy</a>, or write it with
           <a href="https://etcher.balena.io/">balenaEtcher</a>. Then start the PC from the stick. Your PC needs to be able to start
           in legacy BIOS mode (often called "CSM" in the firmware settings).</p></li>
+      <li><b>Like it? Install it.</b>
+        <p>Start HorizonOS from the USB stick and open <b>Sakura Installer</b>. Give it an empty partition or some free space
+          (shrink a Windows partition first in Disk Management), and the Sakura boot menu will offer both systems when the PC starts.
+          Sakura 1.0 installs on disks that use MBR, which is what legacy BIOS PCs use.</p></li>
     </ol>
     <p class="note" style="margin-top:22px">HorizonOS is a hobby project. Have fun with it, but don't keep your only copy of
       important files on a drive you use with it.</p>
@@ -279,7 +356,9 @@
     <p class="sub">The ones people actually ask.</p>
     <details>
       <summary>How do I install HorizonOS on my hard drive?</summary>
-      <p>That's the neat part: you don't. There's no installer yet, and there might never be one. Run it from a USB stick or a virtual machine instead.</p>
+      <p>Previously you couldn't. But now you can! Start HorizonOS 2.0 from a USB stick, open the <b>Sakura Installer</b> and follow its five steps.
+        It can install next to Windows or Linux on a partition of its own, and adds a boot menu to pick between them.
+        Back up anything important first, since the partition you pick is erased.</p>
     </details>
     <details>
       <summary>My USB drive says it's not FAT. Help!</summary>
@@ -306,7 +385,7 @@
 <footer>
   <div class="wrap">
     <p><b>HorizonOS</b> by <a href="https://github.com/NumberizeGaming">NumberizeGaming</a>
-      Â· <a href="https://www.youtube.com/@NumberizeGaming">YouTube</a></p>
+      · <a href="https://www.youtube.com/@NumberizeGaming">YouTube</a></p>
     <p>Built with help from: BearSSL by Thomas Pornin (secure connections), Mozilla's list of trusted certificate
       authorities, and minimp3 by Lieff (MP3 playback). ParadiseOS uses the Linux kernel.</p>
     <p>The browser screenshot shows Wikipedia's article "Sunset" (text and photo under CC BY-SA).</p>

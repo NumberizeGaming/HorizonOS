@@ -30,7 +30,7 @@ Enjoying the chaos and want to build on top of it?
 ## ❓ FAQ
 
 **Q: How do I install HorizonOS to my hard drive?**  
-**A:** That's the neat part—you don't. There is no installer yet (and there might never be one). For now, flash it to a USB drive using tools like **Ventoy** or **Etcher** and run it live.
+**A:** Previously you couldn't. But now you can! HorizonOS 2.0 comes with the **Sakura Installer**. Boot it from a USB drive (flash it with **Ventoy** or **Etcher**), open Sakura Installer and pick a partition or some free space. It can sit next to Windows or Linux, and the Sakura boot menu lets you pick one at startup. Back up first: the partition you pick gets erased.
 
 **Q: I plugged in my drive and it says it's not FAT. Help!**  
 **A:** HorizonOS currently only supports USB drives formatted as **FAT**. Sit tight—support for other file systems might drop in a future update.
