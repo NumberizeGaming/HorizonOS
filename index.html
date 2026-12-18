@@ -361,6 +361,40 @@
         Back up anything important first, since the partition you pick is erased.</p>
     </details>
     <details>
+      <summary>Will installing HorizonOS delete Windows?</summary>
+      <p>Not unless you tell it to. Sakura only erases the place you pick: a partition you choose, or free space it turns into a new one.
+        If you pick <b>The whole disk</b>, everything on it goes, so read its list carefully. To make room next to Windows,
+        shrink your Windows partition in Disk Management first, then pick the free space in Sakura.</p>
+    </details>
+    <details>
+      <summary>Does it work on my UEFI PC?</summary>
+      <p>Only if your PC can also start the old way, in legacy BIOS mode (often called "CSM" in the firmware settings).
+        Sakura 1.0 also needs a disk that uses MBR. Most PCs that came with Windows 10 or 11 use GPT, and Sakura will tell you
+        if yours does. In that case, run HorizonOS from a USB stick or in a virtual machine instead.</p>
+    </details>
+    <details>
+      <summary>Vibrance or Omicron: which one should I get?</summary>
+      <p>Whichever look you like. <b>Vibrance</b> has a start menu and desktop icons, like Windows. <b>Omicron</b> has a top bar
+        and Activities, like GNOME on Linux. The apps and everything underneath are the same. Sakura installs the look you started,
+        so to switch later, install again from the other ISO.</p>
+    </details>
+    <details>
+      <summary>Where do my files go once HorizonOS is installed?</summary>
+      <p>Save them on the <b>HORIZONOS</b> drive (in Files, under Drives). That's the partition Sakura made, and files there stay after a restart.
+        The Documents folder still lives in memory, like when you run from a USB stick, so anything left only there is gone when you shut down.</p>
+    </details>
+    <details>
+      <summary>How do I remove HorizonOS again?</summary>
+      <p>In Windows, delete the HORIZONOS partition in Disk Management. If the Sakura boot menu still shows up when the PC starts,
+        start Windows' recovery tools from a Windows USB stick and run <code>bootrec /fixmbr</code> to put back the normal start-up code.</p>
+    </details>
+    <details>
+      <summary>What does my PC need?</summary>
+      <p>A 32-bit or 64-bit x86 PC that can start in legacy BIOS mode, and 256 MB of memory or more. For the network, it needs a
+        supported wired network card (or an Android phone with USB tethering); for sound, a supported sound card or the PC speaker.
+        Not sure? Try it from a USB stick first: nothing is changed until you run Sakura.</p>
+    </details>
+    <details>
       <summary>My USB drive says it's not FAT. Help!</summary>
       <p>HorizonOS reads and writes drives formatted as FAT (FAT16 or FAT32). Other file systems like NTFS or exFAT might come in a future update.</p>
     </details>
@@ -373,6 +407,23 @@
       <summary>Can I make my own apps or my own version?</summary>
       <p>Yes! Fork the repository or start your own. If your project is fascinating enough, it may be featured in the
         <a href="https://github.com/NumberizeGaming/HorizonOS-Contributors">HorizonOS Contributors</a> repository. If you'd rather keep it separate, just say so.</p>
+    </details>
+    <details>
+      <summary>Do I need to know how to code to use Serenity Studio?</summary>
+      <p>No. Open Serenity Studio, press <b>Run</b> on the Hello example, then change a word or a colour and run it again.
+        The Examples menu has a bouncing ball, a clock, a paint app and Snake to learn from, and the <b>Guide</b> button shows the whole
+        language on one page. When you're ready, <b>Export app</b> turns it into a <code>.hzapp</code> anyone can run.</p>
+    </details>
+    <details>
+      <summary>What's openHorizon?</summary>
+      <p>The small, open-source base of HorizonOS, with its <a href="https://github.com/NumberizeGaming/openHorizon">source on GitHub</a>.
+        It has a shell, a text editor, scripts, a simple black-and-white desktop and its own install command. It's a good place to start
+        if you want to see how an operating system works, or <a href="try.html">try it in your browser</a>.</p>
+    </details>
+    <details>
+      <summary>Where can I get more apps?</summary>
+      <p>From the <a href="https://numberizegaming.github.io/HorizonOS-AppStore/">HorizonOS Application Store</a>: open App Store on HorizonOS,
+        or download a <code>.hzapp</code> on another computer and copy it over on a USB stick. Then double-click it in Files.</p>
     </details>
     <details>
       <summary>Why does my favourite website look plain?</summary>
