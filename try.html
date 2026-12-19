@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Try HorizonOS in your browser</title>
 <meta name="description" content="Run HorizonOS Mini 2.3 or openHorizon right in your web browser, on an emulated PC. Nothing to download or install.">
-<link rel="icon" href="screenshots/mascot.png">
+<link rel="icon" href="screenshots/logo.svg">
 <style>
   :root {
     --night: #121322; --sun: #ff9a3c; --glow: #ffdc8c; --sky: #2f6fdc;
@@ -22,7 +22,7 @@
   nav.top { position: sticky; top: 0; z-index: 10; background: rgba(18, 19, 34, .88); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
   nav.top .wrap { display: flex; align-items: center; gap: 22px; height: 56px; }
   nav.top .brand { display: flex; align-items: center; gap: 10px; font: 700 18px var(--mono); color: var(--text); text-decoration: none; margin-right: auto; }
-  nav.top .brand img { width: 28px; height: 28px; image-rendering: pixelated; background: #fff; border-radius: 50%; }
+  nav.top .brand img { width: 28px; height: 28px; }
   nav.top a.link { color: var(--muted); text-decoration: none; font-size: 15px; }
   nav.top a.link:hover { color: var(--text); }
 
@@ -56,7 +56,7 @@
   #screen canvas { display: none; image-rendering: pixelated; max-width: 100%; }
   #screen .idle { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px;
     background: radial-gradient(circle at 70% 80%, #6b3d3a 0%, #2a2440 45%, #121322 80%); color: var(--muted); text-align: center; padding: 20px; }
-  #screen .idle img { width: 72px; height: 72px; image-rendering: pixelated; background: #fff; border-radius: 50%; }
+  #screen .idle img { width: 72px; height: 72px; }
   #screen .idle button { cursor: pointer; font: 600 17px var(--sans); padding: 12px 26px; border-radius: 10px; border: 0; background: var(--sky); color: #fff; box-shadow: 0 4px 0 #1d4ca3; }
   #screen:fullscreen { background: #000; }
 
@@ -75,7 +75,7 @@
 
 <nav class="top">
   <div class="wrap">
-    <a class="brand" href="./"><img src="screenshots/mascot.png" alt="">HorizonOS</a>
+    <a class="brand" href="./"><img src="screenshots/logo.svg" alt="">HorizonOS</a>
     <a class="link" href="./#tour">Tour</a>
     <a class="link" href="./#editions">Editions</a>
     <a class="link" href="https://github.com/NumberizeGaming/HorizonOS">GitHub</a>
@@ -110,7 +110,7 @@
       <div></div>
       <canvas></canvas>
       <div class="idle" id="idle">
-        <img src="screenshots/mascot.png" alt="">
+        <img src="screenshots/logo.svg" alt="">
         <button id="start">Start HorizonOS Mini 2.3</button>
         <span>About 4 MB to load the first time.</span>
       </div>

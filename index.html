@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>HorizonOS – a little operating system made for fun</title>
 <meta name="description" content="HorizonOS is a hobby operating system with its own desktop, web browser, games and apps. Boots from a USB drive or in a virtual machine.">
-<link rel="icon" href="screenshots/mascot.png">
+<link rel="icon" href="screenshots/logo.svg">
 <style>
   :root {
     --night: #121322;
@@ -33,7 +33,7 @@
   nav.top { position: sticky; top: 0; z-index: 10; background: rgba(18, 19, 34, .88); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
   nav.top .wrap { display: flex; align-items: center; gap: 22px; height: 56px; }
   nav.top .brand { display: flex; align-items: center; gap: 10px; font: 700 18px var(--mono); color: var(--text); text-decoration: none; margin-right: auto; }
-  nav.top .brand img { width: 28px; height: 28px; image-rendering: pixelated; background: #fff; border-radius: 50%; }
+  nav.top .brand img { width: 28px; height: 28px; }
   nav.top a.link { color: var(--muted); text-decoration: none; font-size: 15px; }
   nav.top a.link:hover { color: var(--text); }
   @media (max-width: 640px) { nav.top a.link.optional { display: none; } }
@@ -83,13 +83,6 @@
   .tag.soon { background: rgba(169, 175, 194, .14); color: var(--muted); }
   .card .file { font: 13px var(--mono); color: var(--glow); margin-top: 10px; }
 
-  /* mascot */
-  .mascot { display: grid; grid-template-columns: auto 1fr; gap: 34px; align-items: center; background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 30px; }
-  .mascot .face { width: 150px; height: 150px; border-radius: 50%; background: #fff; image-rendering: pixelated; cursor: pointer; transition: transform .15s; }
-  .mascot .face:hover { transform: translateY(-6px) rotate(-4deg); }
-  .mascot p { margin: 6px 0 0; color: var(--muted); }
-  @media (max-width: 560px) { .mascot { grid-template-columns: 1fr; justify-items: center; text-align: center; } }
-
   /* steps */
   ol.steps { counter-reset: s; list-style: none; padding: 0; margin: 0; display: grid; gap: 14px; }
   ol.steps li { counter-increment: s; position: relative; padding: 18px 20px 18px 66px; background: var(--card); border: 1px solid var(--line); border-radius: 12px; }
@@ -111,7 +104,7 @@
 
 <nav class="top">
   <div class="wrap">
-    <a class="brand" href="#"><img src="screenshots/mascot.png" alt="">HorizonOS</a>
+    <a class="brand" href="#"><img src="screenshots/logo.svg" alt="">HorizonOS</a>
     <a class="link optional" href="#tour">Tour</a>
     <a class="link optional" href="#editions">Editions</a>
     <a class="link" href="guide.html">Horizon key</a>
@@ -254,15 +247,6 @@
       </div>
     </div>
 
-    <div class="mascot">
-      <img class="face" id="face" src="screenshots/mascot.png" alt="The HorizonOS mascot: a round white face with green closed eyes" width="150" height="150" title="Boop!">
-      <div>
-        <div class="kicker">Meet the mascot</div>
-        <h3>Every operating system needs a cute mascot</h3>
-        <p>HorizonOS has one too. Open <b>About</b> from the start menu in Vibrance and click it: it hops and changes
-          its face. There are seven expressions to find. (In Omicron, the omicron symbol takes its place.)</p>
-      </div>
-    </div>
   </section>
 
   <section id="editions">
@@ -450,13 +434,5 @@
   </div>
 </footer>
 
-<script>
-  // the mascot hops when you click it, just like in About
-  const face = document.getElementById('face');
-  face.addEventListener('click', () => {
-    face.animate([{ transform: 'translateY(0)' }, { transform: 'translateY(-26px) rotate(6deg)' }, { transform: 'translateY(0)' }],
-                 { duration: 380, easing: 'ease-out' });
-  });
-</script>
 </body>
 </html>
