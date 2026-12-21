@@ -8,6 +8,10 @@ Built purely for fun—zero intention of using AI for serious production work or
 
 ---
 
+> 📢 **Announcement:** ParadiseOS (basically HorizonOS + Arch Linux) is delayed for now while I add more features to HorizonOS first. Because it is built on Arch Linux, it could easily become the favorite sibling, and I don't want that. It isn't cancelled: it comes back once HorizonOS has caught up. ParadiseOS 1.2.1 stays available from the [1.5.2 release](https://github.com/NumberizeGaming/HorizonOS/releases/tag/v1.5.2).
+
+---
+
 ## 💻 Editions
 
 ### **HorizonOS** *(Standard)*
