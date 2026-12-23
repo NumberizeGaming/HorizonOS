@@ -12,6 +12,10 @@ Built purely for fun—zero intention of using AI for serious production work or
 
 ---
 
+> ⚠️ **HorizonOS 2.3 and Mini 2.4 have not been tested very much and might not work.** If you need something you know starts on your PC, use the [2.2 release](https://github.com/NumberizeGaming/HorizonOS/releases/tag/v2.2).
+
+---
+
 ## 💻 Editions
 
 ### **HorizonOS** *(Standard)*
